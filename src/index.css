@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #fbf7f0;
+    color: #2c1c12;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .bg-heritage-pattern {
+    background-color: #fbf7f0;
+    background-image:
+      radial-gradient(rgba(201, 150, 59, 0.08) 1px, transparent 1px),
+      radial-gradient(rgba(22, 56, 41, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+  }
+
+  .bg-forest-pattern {
+    background-color: #163829;
+    background-image:
+      radial-gradient(rgba(223, 178, 92, 0.08) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(15, 38, 28, 0.45) 0%, rgba(22, 56, 41, 0.15) 50%, rgba(15, 38, 28, 0.55) 100%);
+    background-size: 28px 28px, 100% 100%;
+  }
+
+  .menu-leader {
+    flex: 1 1 auto;
+    border-bottom: 1.5px dotted rgba(138, 116, 99, 0.42);
+    margin: 0 0.6rem;
+    position: relative;
+    top: -4px;
+    min-width: 16px;
+  }
+
+  .arch-frame {
+    border-top-left-radius: 9999px;
+    border-top-right-radius: 9999px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Elegant custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4ede0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9963b;
+  border-radius: 999px;
+  border: 2px solid #f4ede0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #163829;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
